@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Qaalp · Branded packaging in Cairo",
+    "description": "Bags, boxes, food packs, pizza and burger boxes with your logo, for fashion labels and delivery kitchens in Egypt. See your box in the chat before you order."
+  },
+  "common": {
+    "brand": "Qaalp",
+    "switchLanguage": "عربي",
+    "whatsappCta": "Send your logo on WhatsApp"
+  },
+  "setup": {
+    "badge": "Step 1 · skeleton",
+    "heading": "Next.js is running.",
+    "body": "This page only proves the project, Tailwind, fonts and English/Arabic routing work. The real homepage is ported in the next steps.",
+    "locale": "Current locale",
+    "direction": "Text direction"
+  }
+}

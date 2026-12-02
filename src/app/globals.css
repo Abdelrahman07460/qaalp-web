@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Step 1: minimum tokens so the skeleton looks like Qaalp.
+   Step 2 ports every token from legacy/assets/css/qaalp.css into this @theme block. */
+@theme {
+  --color-navy: #132444;
+  --color-cream: #f5f0e8;
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-kufi), var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-navy);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic pages use Noto Kufi Arabic, same as the current site */
+html:lang(ar) body {
+  font-family: var(--font-arabic);
+}
