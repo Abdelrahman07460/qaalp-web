@@ -1,18 +1,556 @@
 {
   "meta": {
-    "title": "Qaalp · Branded packaging in Cairo",
-    "description": "Bags, boxes, food packs, pizza and burger boxes with your logo, for fashion labels and delivery kitchens in Egypt. See your box in the chat before you order."
+    "ogSiteName": "Qaalp · قالب",
+    "home": {
+      "title": "Qaalp · Branded packaging in Cairo",
+      "description": "Bags, boxes, food packs, pizza and burger boxes with your logo, for fashion labels and delivery kitchens in Egypt. See your box in the chat before you order.",
+      "ogImageAlt": "A closed navy box with the Qaalp mark on its lid, in Cairo window light",
+      "ogLocale": "en_US"
+    },
+    "showroom": {
+      "title": "Showroom · 25 packaging products on one wall | Qaalp",
+      "description": "Walk the Qaalp aisle: bags, food and takeaway packaging, cups and carriers, mailers and boxes. Put your logo on every product, add what you need to your list and send it to sales on WhatsApp.",
+      "ogImageAlt": "A lit wall of niches holding plain packaging: pizza boxes, three coffee cups and two fries scoops",
+      "ogLocale": "en_US"
+    },
+    "privacy": {
+      "title": "Privacy · Qaalp",
+      "description": "What qaalp.com collects: almost nothing. No cookies, no accounts, no forms."
+    },
+    "notFound": {
+      "title": "Not found · Qaalp",
+      "description": "This page does not exist."
+    }
   },
   "common": {
-    "brand": "Qaalp",
-    "switchLanguage": "عربي",
-    "whatsappCta": "Send your logo on WhatsApp"
+    "waGeneric": "Hi Qaalp, I'd like to see my logo on a box."
   },
-  "setup": {
-    "badge": "Step 1 · skeleton",
-    "heading": "Next.js is running.",
-    "body": "This page only proves the project, Tailwind, fonts and English/Arabic routing work. The real homepage is ported in the next steps.",
-    "locale": "Current locale",
-    "direction": "Text direction"
+  "nav": {
+    "skipToContent": "Skip to content",
+    "brandAria": "Qaalp, home",
+    "mainAria": "Main",
+    "menuAria": "Menu",
+    "showroom": "Showroom",
+    "how": "How it works",
+    "quote": "Get a quote",
+    "pizza": "Pizza & burgers",
+    "faq": "Questions",
+    "switchLang": "عربي",
+    "talkToSales": "Talk to sales"
+  },
+  "footer": {
+    "aria": "Footer",
+    "brandAria": "Qaalp, home",
+    "showroom": "Showroom",
+    "quote": "Get a quote",
+    "whatsappSales": "WhatsApp sales",
+    "privacy": "Privacy",
+    "switchLang": "عربي",
+    "copyright": "© 2026 Qaalp · Cairo, Egypt"
+  },
+  "mbar": {
+    "aria": "Quick actions",
+    "quote": "Quote",
+    "showroom": "Showroom",
+    "whatsapp": "WhatsApp"
+  },
+  "home": {
+    "hero": {
+      "videoAria": "A flat sheet folds into your box.",
+      "kw": "Branded packaging in Cairo.",
+      "title": "Made to your mould.",
+      "lead": "Bags, boxes and food packs with your mark on them, for fashion labels and delivery kitchens. Send your logo and see your box in the chat before you pay.",
+      "waCta": "Send your logo on WhatsApp",
+      "quoteCta": "Build my quote",
+      "showroomLink": "Or walk the showroom and put your logo on the shelf"
+    },
+    "specs": {
+      "0": { "title": "Mockup", "sub": "before you pay" },
+      "1": { "title": "14 days", "sub": "anywhere in Egypt" },
+      "2": { "title": "Food-safe", "sub": "paper for kitchens" },
+      "3": { "title": "Restock", "sub": "on a schedule" }
+    },
+    "plain": {
+      "imgAlt": "A wall of plain kraft boxes with one navy box carrying the Qaalp mark",
+      "label": "The plain box",
+      "heading": "Your customer meets your box before your product.",
+      "lead": "A plain box says nothing, so buyers compare the only thing left: the price. A box with your name on it is the first proof that you are a real brand. We make that box easy to start, quick to get and hard to run out of."
+    },
+    "duo": {
+      "aria": "For labels · For kitchens",
+      "labels": {
+        "imgAlt": "An open navy mailer with orange tissue and a linen shirt on a boutique counter",
+        "title": "For labels",
+        "body": "Mailers, bags, tissue and a seal that make an unboxing worth filming."
+      },
+      "kitchens": {
+        "imgAlt": "An ivory pastry box of basbousa and kunafa on a marble bakery counter",
+        "title": "For kitchens",
+        "body": "Food-safe bags, meal boxes and wrap, with the safety sheet sent before you ask."
+      }
+    },
+    "how": {
+      "label": "How it works",
+      "heading": "From your logo to a full shelf.",
+      "steps": {
+        "0": {
+          "title": "Send your logo",
+          "body": "On WhatsApp, with what you sell and how many orders you ship a month."
+        },
+        "1": {
+          "title": "See your mockup",
+          "body": "Your logo on your box, in the chat, before you pay a pound."
+        },
+        "2": {
+          "title": "Hold a sample",
+          "body": "A sample box with every material in it, in your hands before you order."
+        },
+        "3": {
+          "title": "We print and pack",
+          "body": "Stock and printed packaging in 14 days, anywhere in Egypt. Custom-made in 3 to 4 weeks."
+        },
+        "4": {
+          "title": "Never run out",
+          "body": "Restock every two or four weeks, on a schedule you set."
+        }
+      }
+    },
+    "teaser": {
+      "imgAlt": "A wall of lit niches holding plain packaging: paper bags, pizza boxes, coffee cups, fries scoops and shipping boxes",
+      "label": "The showroom",
+      "heading": "25 products. One wall.",
+      "body": "Walk an aisle of bags, food and takeaway packaging, cups, mailers and boxes. Put your logo on every one of them, add what you need to your list, and send it to sales.",
+      "cta": "Walk the showroom"
+    },
+    "ways": {
+      "label": "Three ways to brand it",
+      "heading": "Stamp it, print it or build it.",
+      "lead": "Pick the one that fits your brand. Sales confirms the details with you on WhatsApp.",
+      "readyInLabel": "Ready in",
+      "quoteCta": "Quote this",
+      "seeProducts": "See the products",
+      "cards": {
+        "stock": {
+          "no": "01",
+          "title": "Stock, with your stamp",
+          "body": "Premium stock bags and boxes with your own seal and stamp, tissue and a card. No print run.",
+          "readyIn": "14 days · anywhere in Egypt"
+        },
+        "print": {
+          "no": "02",
+          "title": "Printed with your design",
+          "body": "Bags, boxes, wrap and stickers printed in one or two colours.",
+          "readyIn": "14 days"
+        },
+        "custom": {
+          "no": "03",
+          "title": "Custom-made",
+          "body": "A structure made for your product, with foil or a blind deboss, and the full set around it.",
+          "readyIn": "3–4 weeks"
+        }
+      }
+    },
+    "quote": {
+      "label": "Get a quote",
+      "heading": "Tell us what goes in every order.",
+      "lead": "Pick your items and how many orders you ship. We send the list to sales on WhatsApp, and they reply with your mockup and your quote.",
+      "segLegend": "What do you sell?",
+      "methodLegend": "How is it branded?",
+      "finishLegend": "Finish",
+      "itemsLegend": "In every order",
+      "ordersLabel": "Orders a month",
+      "shipLabel": "Deliver to",
+      "restockLabel": "Restock",
+      "slipLabel": "Your list",
+      "slipRows": {
+        "seg": "Business",
+        "method": "Branding",
+        "items": "In every order",
+        "orders": "Orders a month",
+        "ship": "Deliver to",
+        "restock": "Restock",
+        "lead": "Ready in"
+      },
+      "waCta": "Send my list on WhatsApp",
+      "fine": "A person from sales replies during working hours with your mockup and your quote.",
+      "item": {
+        "bag": "Shopping bag",
+        "mailer": "Mailer box",
+        "tissue": "Tissue paper",
+        "seal": "Sticker seal",
+        "card": "Thank-you card",
+        "fbag": "Paper bag",
+        "meal": "Meal box",
+        "pizza": "Pizza box",
+        "burger": "Burger box",
+        "wrap": "Food wrap",
+        "fseal": "Sticker seal"
+      },
+      "method": {
+        "stock": "Stock + your stamp",
+        "print": "Printed",
+        "custom": "Custom-made"
+      },
+      "finish": {
+        "c1": "1 colour",
+        "c2": "2 colours",
+        "print": "Printed",
+        "foil": "Foil",
+        "deboss": "Blind deboss"
+      },
+      "stockNote": "Your seal and stamp go on premium stock packaging. No print run.",
+      "seg": {
+        "fashion": "Fashion & retail",
+        "food": "Food & delivery"
+      },
+      "ship": {
+        "cairo": "Greater Cairo",
+        "egypt": "Rest of Egypt",
+        "ksa": "Saudi Arabia (fashion)"
+      },
+      "restock": {
+        "2w": "Every 2 weeks",
+        "4w": "Every 4 weeks",
+        "once": "One-off order"
+      },
+      "leadTime": {
+        "stock": "14 days · anywhere in Egypt",
+        "print": "14 days",
+        "custom": "3–4 weeks"
+      },
+      "none": "Pick at least one item.",
+      "waGeneric": "Hi Qaalp, I'd like to see my logo on a box.",
+      "waTemplate": "Hi Qaalp, I'd like a quote.\n• Business: {seg}\n• Branding: {method}\n• Orders a month: {orders}\n• In each order: {items}\n• Deliver to: {ship} · Restock: {restock}\nI'll send my logo here.",
+      "waPizza": "Hi Qaalp, I'd like a quote for pizza and burger boxes with my logo."
+    },
+    "proof": {
+      "imgAlt": "Navy outside, orange inside, your mark at the centre.",
+      "label": "Proof first",
+      "heading": "See it, hold it, then order it.",
+      "items": {
+        "0": {
+          "title": "Mockup",
+          "body": "Your logo on your box, in the chat, before you pay."
+        },
+        "1": {
+          "title": "Sample box",
+          "body": "Every material in your order, in your hands before you commit."
+        },
+        "2": {
+          "title": "Spec sheet",
+          "body": "Board, coating and food-contact details with every order."
+        },
+        "3": {
+          "title": "Supply",
+          "body": "Two suppliers behind every item, so one late truck never stops your order."
+        }
+      }
+    },
+    "nest": {
+      "videoAria": "Navy outside, orange inside, your mark at the centre.",
+      "label": "Film 02 · Box in box",
+      "heading": "Open it. There is another box.",
+      "lead": "Navy outside, orange inside, your mark at the centre."
+    },
+    "pizza": {
+      "imgAlt": "A navy pizza box, an open pizza box with a margherita, and orange burger boxes on a terrazzo counter",
+      "label": "Pizza & burger boxes",
+      "heading": "Hot food, in your box.",
+      "lead": "Corrugated pizza boxes and burger clamshells: plain kraft with your stamp, printed in one or two colours, or made to your size.",
+      "bullets": {
+        "0": { "title": "Pizza boxes", "text": "kraft or printed corrugated" },
+        "1": { "title": "Burger boxes", "text": "paperboard clamshells" },
+        "2": { "title": "Wrap and seals", "text": "to match the box" }
+      },
+      "quoteCta": "Quote pizza & burger boxes",
+      "wallLink": "See them on the wall"
+    },
+    "faq": {
+      "label": "Questions",
+      "heading": "Before you send your logo.",
+      "items": {
+        "0": {
+          "q": "How small can I start?",
+          "a": "Tell us how many orders you ship a month and we size your first batch to that. Your quote states the quantity in writing before you pay."
+        },
+        "1": {
+          "q": "How fast is delivery?",
+          "a": "Stock and printed packaging arrives in 14 days anywhere in Egypt. Custom-made packaging takes 3 to 4 weeks."
+        },
+        "2": {
+          "q": "Do I need a designer?",
+          "a": "No. Send your logo and we put it on your packaging, then show you the mockup in the chat before you pay."
+        },
+        "3": {
+          "q": "Is the paper safe for food?",
+          "a": "Food packaging is made from food-grade board and paper, and we send the food-safety sheet on WhatsApp with your quote."
+        },
+        "4": {
+          "q": "Do you make pizza and burger boxes?",
+          "a": "Yes: corrugated pizza boxes and paperboard burger clamshells, plain with your stamp, printed or custom-made, with wrap and seals to match."
+        },
+        "5": {
+          "q": "Do you ship outside Egypt?",
+          "a": "Fashion packaging ships to Saudi Arabia from Cairo, with shipping quoted separately. Food packaging is Egypt only for now."
+        }
+      }
+    },
+    "talk": {
+      "label": "Your first box",
+      "heading": "Send us your logo. See your box before you pay.",
+      "body": "A person replies on WhatsApp during working hours, with your mockup and your quote.",
+      "waCta": "Open WhatsApp"
+    }
+  },
+  "showroom": {
+    "aisleAria": "The showroom aisle",
+    "chipsAria": "Jump to an aisle",
+    "homeAria": "Qaalp, back to the homepage",
+    "homeLabel": "Home",
+    "talkToSales": "Talk to sales",
+    "switchLang": "عربي",
+    "aisles": {
+      "bags": {
+        "full": "Bags",
+        "short": "Bags",
+        "countLabel": "7 products",
+        "line": "Shopping and carrier bags for shops, bakeries, events and delivery."
+      },
+      "food": {
+        "full": "Food & takeaway",
+        "short": "Food",
+        "countLabel": "11 products",
+        "line": "Wraps, boxes, bowls and the small things that go in every food order."
+      },
+      "drinks": {
+        "full": "Drinks",
+        "short": "Drinks",
+        "countLabel": "3 products",
+        "line": "Cups for hot and cold drinks, and the carrier that takes them out the door."
+      },
+      "ship": {
+        "full": "Mailers & boxes",
+        "short": "Shipping",
+        "countLabel": "4 products",
+        "line": "Boxes and mailers for online orders, plain or with your logo."
+      }
+    },
+    "intro": {
+      "eyebrow": "The showroom · Cairo",
+      "heading": "25 products. One wall.",
+      "lede": "Scroll to walk the aisle. Put your logo on everything, add what you need to your list, and send it to sales on WhatsApp.",
+      "go": "Scroll to walk",
+      "small": "Your logo stays on your device. Nothing is uploaded."
+    },
+    "outro": {
+      "heading": "That's the wall.",
+      "lede": "Need a size, a shape or a finish that isn't here? We make it to order.",
+      "sendCta": "Send my list to sales",
+      "customLink": "Ask for something custom",
+      "backLink": "Back to the start"
+    },
+    "plaque": {
+      "add": "Add to my list",
+      "onList": "On my list",
+      "addAria": "Add {name} to my list",
+      "removeAria": "Remove {name} from my list",
+      "addedLive": "{name} is on your list.",
+      "removedLive": "{name} is off your list."
+    },
+    "bar": {
+      "logoFull": "Put your logo on it",
+      "logoShort": "Your logo",
+      "logoAria": "Put your logo on it",
+      "resetLabel": "Show our mark",
+      "listFull": "My list",
+      "listShort": "List",
+      "sendFull": "Send on WhatsApp",
+      "sendShort": "Send"
+    },
+    "list": {
+      "heading": "My list",
+      "closeAria": "Close the list",
+      "empty": "Nothing on your list yet. Tap “Add to my list” under any product.",
+      "fine": "Sales replies on WhatsApp with your mockup and your quote.",
+      "clear": "Clear list"
+    },
+    "toast": {
+      "logoOk": "Your logo is on every product. Keep walking.",
+      "logoBad": "That file didn't work. Try a PNG or SVG of your logo."
+    },
+    "wa": {
+      "waGeneric": "Hi Qaalp, I'd like to see my logo on your packaging.",
+      "waHead": "Hi Qaalp, I'd like a quote for these from your showroom:",
+      "waMine": "I tried my logo on the wall. I'll send the file here.",
+      "waSend": "I'll send my logo here."
+    },
+    "footer": {
+      "home": "Home",
+      "quote": "Get a quote",
+      "privacy": "Privacy",
+      "switchLang": "عربي"
+    },
+    "jsonLd": {
+      "listName": "Qaalp packaging products",
+      "crumbHome": "Qaalp",
+      "crumbShowroom": "Showroom"
+    },
+    "products": {
+      "twisted-brown": {
+        "name": "Twisted handle kraft bags",
+        "spec": "Common weights 70–150 gsm",
+        "alt": "Twisted handle kraft bags on a lit shelf"
+      },
+      "twisted-white": {
+        "name": "Twisted handle white bags",
+        "spec": "Common weights 80–140 gsm",
+        "alt": "Twisted handle white bags on a lit shelf"
+      },
+      "art-paper": {
+        "name": "Art paper (coated) bags",
+        "spec": "Common weights 170–300 gsm",
+        "alt": "Art paper (coated) bags on a lit shelf"
+      },
+      "die-cut": {
+        "name": "Die-cut handle bags",
+        "spec": "For exhibitions, conferences and accessory shops",
+        "alt": "Die-cut handle bags on a lit shelf"
+      },
+      "flat-handle": {
+        "name": "Flat handle bags",
+        "spec": "For bakeries, supermarkets and fast food",
+        "alt": "Flat handle bags on a lit shelf"
+      },
+      "sos": {
+        "name": "SOS flat bottom bags",
+        "spec": "For delivery, bakeries, spice and nut shops",
+        "alt": "SOS flat bottom bags on a lit shelf"
+      },
+      "plastic": {
+        "name": "Plastic & nylon bags",
+        "spec": "Carrier and die-cut plastic bags",
+        "alt": "Plastic & nylon bags on a lit shelf"
+      },
+      "greaseproof": {
+        "name": "Greaseproof paper",
+        "spec": "Plain and printed butter paper",
+        "alt": "Greaseproof paper on a lit shelf"
+      },
+      "bagasse": {
+        "name": "Sugarcane bagasse plates & boxes",
+        "spec": "Eco-friendly, compostable",
+        "alt": "Sugarcane bagasse plates & boxes on a lit shelf"
+      },
+      "burger": {
+        "name": "Burger & fries boxes",
+        "spec": "Auto-lock or clamshell kraft boxes",
+        "alt": "Burger & fries boxes on a lit shelf"
+      },
+      "sandwich-wrap": {
+        "name": "Sandwich wrap",
+        "spec": "PE-coated or greaseproof paper",
+        "alt": "Sandwich wrap on a lit shelf"
+      },
+      "fries-scoop": {
+        "name": "French fries scoops",
+        "spec": "Paperboard scoops and cones",
+        "alt": "French fries scoops on a lit shelf"
+      },
+      "pizza": {
+        "name": "Pizza boxes",
+        "spec": "Kraft and white corrugated",
+        "alt": "Pizza boxes on a lit shelf"
+      },
+      "bakery": {
+        "name": "Pastry & bakery bags",
+        "spec": "Kraft bags for bread and pastry",
+        "alt": "Pastry & bakery bags on a lit shelf"
+      },
+      "soup": {
+        "name": "Noodle & soup bowls",
+        "spec": "Paper bowls with lids",
+        "alt": "Noodle & soup bowls on a lit shelf"
+      },
+      "takeaway": {
+        "name": "Divided takeaway containers",
+        "spec": "Multi-compartment meal boxes",
+        "alt": "Divided takeaway containers on a lit shelf"
+      },
+      "cutlery": {
+        "name": "Cutlery sets",
+        "spec": "Fork, knife, spoon and napkin",
+        "alt": "Cutlery sets on a lit shelf"
+      },
+      "placemat": {
+        "name": "Paper placemats & wet wipes",
+        "spec": "Tray placemats and wipes",
+        "alt": "Paper placemats & wet wipes on a lit shelf"
+      },
+      "hot-cups": {
+        "name": "Hot cups",
+        "spec": "Single, double and ripple wall",
+        "alt": "Hot cups on a lit shelf"
+      },
+      "cold-cups": {
+        "name": "Cold cups",
+        "spec": "Clear PET cups",
+        "alt": "Cold cups on a lit shelf"
+      },
+      "cup-carrier": {
+        "name": "Cup carriers",
+        "spec": "Kraft and moulded pulp",
+        "alt": "Cup carriers on a lit shelf"
+      },
+      "cardboard": {
+        "name": "Cardboard & corrugated boxes",
+        "spec": "Duplex, E-flute or F-flute, heavy kraft",
+        "alt": "Cardboard & corrugated boxes on a lit shelf"
+      },
+      "poly-mailer": {
+        "name": "Poly mailers",
+        "spec": "Standard courier mailers",
+        "alt": "Poly mailers on a lit shelf"
+      },
+      "pocket-mailer": {
+        "name": "Clear pocket mailers",
+        "spec": "With a pocket for the waybill",
+        "alt": "Clear pocket mailers on a lit shelf"
+      },
+      "compostable": {
+        "name": "Compostable mailers",
+        "spec": "Matte black, compostable",
+        "alt": "Compostable mailers on a lit shelf"
+      }
+    }
+  },
+  "privacy": {
+    "heading": "Privacy",
+    "sections": {
+      "0": {
+        "title": "What we collect",
+        "body": "qaalp.com has no forms, no accounts and no cookies of its own. A small counter records which pages are viewed and which buttons are tapped, with the date, the page and whether it was a phone or a computer. It stores no IP address, no device ID and nothing that identifies you."
+      },
+      "1": {
+        "title": "WhatsApp",
+        "body": "When you tap a WhatsApp button, your phone opens WhatsApp with a message ready for you to send. Nothing is sent until you press send, and the chat is then between you and our sales team under WhatsApp’s own terms."
+      },
+      "2": {
+        "title": "Your logo in the showroom",
+        "body": "If you try your logo on a shelf in the showroom, the file stays in your browser. It is never uploaded to us or anyone else, and it is gone when you close the page."
+      },
+      "3": {
+        "title": "Analytics",
+        "body": "If we switch on Google Analytics or the Meta Pixel later, this page will say so first, with how to opt out."
+      },
+      "4": {
+        "title": "Questions",
+        "body": "Message us on WhatsApp from the homepage and a person will answer."
+      }
+    }
+  },
+  "notFound": {
+    "heading": "This box is empty.",
+    "subheading": "The page you asked for is not here.",
+    "body": "Go back to qaalp.com, or walk the showroom. · الصفحة دي مش موجودة. ارجع للرئيسية أو ادخل المعرض."
   }
 }

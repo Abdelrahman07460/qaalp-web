@@ -1,7 +1,7 @@
 # Qaalp · qaalp.com · 2026-11-27
 User-agent: *
 Allow: /
-Disallow: /e.php
+Disallow: /api/
 
 # AI search and answer engines are welcome
 User-agent: GPTBot

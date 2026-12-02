@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Kufi_Arabic, Sora } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AnalyticsScripts } from "@/components/shared/AnalyticsScripts";
+import { SITE_CONFIG } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-// Same two families the current site loads from Google Fonts
 const sora = Sora({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
@@ -21,6 +22,13 @@ const kufi = Noto_Kufi_Arabic({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#F5F0E8",
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -31,8 +39,25 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+
+  return {
+    metadataBase: new URL(SITE_CONFIG.baseUrl),
+    title: t("home.title"),
+    description: t("home.description"),
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "32x32" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    manifest: "/site.webmanifest",
+    twitter: {
+      card: "summary_large_image",
+    },
+  };
 }
 
 export default async function LocaleLayout({
@@ -53,7 +78,10 @@ export default async function LocaleLayout({
       className={`${sora.variable} ${kufi.variable}`}
     >
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <AnalyticsScripts />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );
