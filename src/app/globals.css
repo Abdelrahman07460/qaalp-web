@@ -224,17 +224,20 @@ html[dir="rtl"] .has-cut::after {
   z-index: 1;
 }
 
-/* Scroll reveals */
-.rv {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.7s var(--ease-qaalp),
-    transform 0.7s var(--ease-qaalp);
-}
-.rv.in {
-  opacity: 1;
-  transform: none;
+/* Scroll reveals: only hide content when scripting is enabled, so the page stays readable
+   without JavaScript (the original site did this with a .js class). */
+@media (scripting: enabled) {
+  .rv {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease-qaalp),
+      transform 0.7s var(--ease-qaalp);
+  }
+  .rv.in {
+    opacity: 1;
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .rv {

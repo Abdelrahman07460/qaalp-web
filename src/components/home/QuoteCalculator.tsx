@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { CheckIcon, WhatsAppIcon } from "@/components/shared/Icons";
 import { WhatsAppLink } from "@/components/shared/WhatsAppLink";
 import { useQuote } from "@/components/home/QuoteContext";
+import { SegmentedGroup } from "@/components/ui/SegmentedGroup";
+import { eyebrowCls, h2Cls, legendCls } from "@/components/ui/typography";
 import {
   SITE_CONFIG,
   type BrandingMethod,
@@ -15,26 +17,31 @@ import {
 } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
+import { formatOrders, SLIDER_MAX } from "@/lib/quote";
 
-function clamp(v: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, v));
-}
+const SEGMENTS = ["fashion", "food"] as const satisfies readonly Segment[];
+const METHODS = [
+  "stock",
+  "print",
+  "custom",
+] as const satisfies readonly BrandingMethod[];
+const RESTOCKS = [
+  "2w",
+  "4w",
+  "once",
+] as const satisfies readonly RestockSchedule[];
 
-function posToOrders(p: number): number {
-  const v = 20 * Math.pow(500, p / 1000);
-  const st = v < 200 ? 10 : v < 1000 ? 25 : v < 3000 ? 50 : 100;
-  return Math.round(v / st) * st;
-}
-
-function ordersToPos(o: number): number {
-  return Math.round(
-    (1000 * Math.log(clamp(o, 20, 10000) / 20)) / Math.log(500),
+function SlipRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="contents">
+      <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
+        {label}
+      </dt>
+      <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
+        {value}
+      </dd>
+    </div>
   );
-}
-
-function formatOrders(n: number): string {
-  const v = Math.round(n * 10) / 10;
-  return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
 }
 
 export function QuoteCalculator({ locale }: { locale: Locale }) {
@@ -45,7 +52,7 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
     setMethod,
     setFinish,
     toggleItem,
-    setOrders,
+    setOrdersPos,
     setShip,
     setRestock,
   } = useQuote();
@@ -102,13 +109,7 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
         restock: t(`restock.${state.restock}`),
       });
 
-  const labelCls =
-    locale === "ar"
-      ? "block p-0 mb-[10px] font-arabic font-semibold text-[14px] leading-[1.5] text-navy/74"
-      : "block p-0 mb-[10px] font-sans font-normal text-[12.5px] leading-[1.3] tracking-[0.1em] uppercase text-navy/74";
-
-  const optBase =
-    "relative flex items-center justify-center min-h-[46px] px-[10px] py-2 rounded-[4px] text-center cursor-pointer transition-colors duration-200 focus-within:outline-2 focus-within:outline-orange focus-within:outline-offset-1";
+  const labelCls = legendCls(locale);
 
   return (
     <section
@@ -117,22 +118,10 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
     >
       <div className="wrap">
         <div className="max-w-[760px] mb-[clamp(36px,5vw,64px)] rv">
-          <p
-            className={
-              locale === "ar"
-                ? "block m-0 mb-[14px] font-arabic font-semibold text-[14px] leading-[1.5] text-navy/74"
-                : "block m-0 mb-[14px] font-sans font-normal text-[12.5px] leading-[1.3] tracking-[0.1em] uppercase text-navy/74"
-            }
-          >
+          <p className={eyebrowCls(locale)}>
             {t("label")}
           </p>
-          <h2
-            className={
-              locale === "ar"
-                ? "m-0 text-navy text-balance font-arabic font-semibold text-[clamp(28px,3.4vw,46px)] leading-[1.5]"
-                : "m-0 text-navy text-balance font-sans font-medium text-[clamp(30px,3.8vw,52px)] leading-[1.1] tracking-[-0.015em]"
-            }
-          >
+          <h2 className={h2Cls(locale)}>
             {t("heading")}
           </h2>
           <p className="mt-4 text-[clamp(17px,1.35vw,19.5px)] leading-[1.6] rtl:leading-[1.85] text-navy/74 max-w-[56ch]">
@@ -150,83 +139,37 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
             {/* Segment */}
             <fieldset className="border-0 m-0 mb-6 p-0 min-w-0">
               <legend className={labelCls}>{t("segLegend")}</legend>
-              <div className="grid grid-flow-col auto-cols-[minmax(0,1fr)] gap-1 p-1 bg-beige rounded-[6px]">
-                {(
-                  ["fashion", "food"] as const satisfies readonly Segment[]
-                ).map((seg) => {
-                  const on = state.seg === seg;
-                  return (
-                    <label
-                      key={seg}
-                      className={`${optBase} ${
-                        locale === "ar"
-                          ? "font-arabic text-[15px] leading-[1.4]"
-                          : "font-sans text-[15px] leading-[1.2]"
-                      } ${
-                        on
-                          ? "bg-navy text-ivory font-medium"
-                          : "text-navy/74 font-normal rtl:font-medium"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="seg"
-                        value={seg}
-                        checked={on}
-                        onChange={() => {
-                          setSeg(seg);
-                          scheduleTrack(state.method);
-                        }}
-                        className="absolute inset-0 m-0 opacity-0 cursor-pointer"
-                      />
-                      <span>{t(`seg.${seg}`)}</span>
-                    </label>
-                  );
-                })}
-              </div>
+              <SegmentedGroup
+                name="seg"
+                locale={locale}
+                value={state.seg}
+                options={SEGMENTS.map((seg) => ({
+                  value: seg,
+                  label: t(`seg.${seg}`),
+                }))}
+                onChange={(seg) => {
+                  setSeg(seg);
+                  scheduleTrack(state.method);
+                }}
+              />
             </fieldset>
 
             {/* Method */}
             <fieldset className="border-0 m-0 mb-6 p-0 min-w-0">
               <legend className={labelCls}>{t("methodLegend")}</legend>
-              <div className="grid grid-flow-col auto-cols-[minmax(0,1fr)] gap-1 p-1 bg-beige rounded-[6px]">
-                {(
-                  [
-                    "stock",
-                    "print",
-                    "custom",
-                  ] as const satisfies readonly BrandingMethod[]
-                ).map((m) => {
-                  const on = state.method === m;
-                  return (
-                    <label
-                      key={m}
-                      className={`${optBase} ${
-                        locale === "ar"
-                          ? "font-arabic text-[15px] leading-[1.4]"
-                          : "font-sans text-[15px] leading-[1.2]"
-                      } ${
-                        on
-                          ? "bg-navy text-ivory font-medium"
-                          : "text-navy/74 font-normal rtl:font-medium"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="method"
-                        value={m}
-                        checked={on}
-                        onChange={() => {
-                          setMethod(m);
-                          scheduleTrack(m);
-                        }}
-                        className="absolute inset-0 m-0 opacity-0 cursor-pointer"
-                      />
-                      <span>{t(`method.${m}`)}</span>
-                    </label>
-                  );
-                })}
-              </div>
+              <SegmentedGroup
+                name="method"
+                locale={locale}
+                value={state.method}
+                options={METHODS.map((m) => ({
+                  value: m,
+                  label: t(`method.${m}`),
+                }))}
+                onChange={(m) => {
+                  setMethod(m);
+                  scheduleTrack(m);
+                }}
+              />
             </fieldset>
 
             {/* Finish */}
@@ -237,41 +180,23 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
                   {t("stockNote")}
                 </p>
               ) : (
-                <div className="grid grid-flow-col auto-cols-[minmax(0,1fr)] gap-1 p-1 bg-beige rounded-[6px]">
-                  {finishOptions.map((fin) => {
-                    const on =
-                      state.method === "print"
-                        ? state.finish.print === fin
-                        : state.finish.custom === fin;
-                    return (
-                      <label
-                        key={fin}
-                        className={`${optBase} ${
-                          locale === "ar"
-                            ? "font-arabic text-[15px] leading-[1.4]"
-                            : "font-sans text-[15px] leading-[1.2]"
-                        } ${
-                          on
-                            ? "bg-navy text-ivory font-medium"
-                            : "text-navy/74 font-normal rtl:font-medium"
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="finish"
-                          value={fin}
-                          checked={on}
-                          onChange={() => {
-                            setFinish(fin);
-                            scheduleTrack(state.method);
-                          }}
-                          className="absolute inset-0 m-0 opacity-0 cursor-pointer"
-                        />
-                        <span>{t(`finish.${fin}`)}</span>
-                      </label>
-                    );
-                  })}
-                </div>
+                <SegmentedGroup
+                  name="finish"
+                  locale={locale}
+                  value={
+                    state.method === "print"
+                      ? state.finish.print
+                      : state.finish.custom
+                  }
+                  options={finishOptions.map((fin) => ({
+                    value: fin,
+                    label: t(`finish.${fin}`),
+                  }))}
+                  onChange={(fin) => {
+                    setFinish(fin);
+                    scheduleTrack(state.method);
+                  }}
+                />
               )}
             </fieldset>
 
@@ -335,11 +260,11 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
                 type="range"
                 id="orders"
                 min={0}
-                max={1000}
+                max={SLIDER_MAX}
                 step={1}
-                value={ordersToPos(state.orders)}
+                value={state.ordersPos}
                 onChange={(e) => {
-                  setOrders(posToOrders(Number(e.target.value)));
+                  setOrdersPos(Number(e.target.value));
                   scheduleTrack(state.method);
                 }}
                 className="qaalp-range"
@@ -405,13 +330,7 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
                         : "font-sans font-normal text-[15px]"
                     }`}
                   >
-                    {(
-                      [
-                        "2w",
-                        "4w",
-                        "once",
-                      ] as const satisfies readonly RestockSchedule[]
-                    ).map((r) => (
+                    {RESTOCKS.map((r) => (
                       <option key={r} value={r}>
                         {t(`restock.${r}`)}
                       </option>
@@ -439,72 +358,26 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
             aria-live="polite"
             className="sticky top-[calc(var(--nav-h)+20px)] max-[900px]:static p-7 rounded-[4px] bg-navy text-ivory"
           >
-            <p
-              className={
-                locale === "ar"
-                  ? "block m-0 mb-[14px] font-arabic font-semibold text-[14px] leading-[1.5] text-ivory/72"
-                  : "block m-0 mb-[14px] font-sans font-normal text-[12.5px] leading-[1.3] tracking-[0.1em] uppercase text-ivory/72"
-              }
-            >
+            <p className={eyebrowCls(locale, true)}>
               {t("slipLabel")}
             </p>
             <dl className="mt-2 mb-0 grid grid-cols-[auto_1fr] gap-x-[18px] border-t border-ivory/18">
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.seg")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {t(`seg.${state.seg}`)}
-                </dd>
-              </div>
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.method")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {methodText}
-                </dd>
-              </div>
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.items")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {noneSelected ? "—" : itemsText}
-                </dd>
-              </div>
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.orders")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {ordersFormatted}
-                </dd>
-              </div>
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.ship")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {t(`ship.${state.ship}`)}
-                </dd>
-              </div>
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.restock")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {t(`restock.${state.restock}`)}
-                </dd>
-              </div>
-              <div className="contents">
-                <dt className="m-0 py-3 border-b border-ivory/18 text-[15px] text-ivory/74">
-                  {t("slipRows.lead")}
-                </dt>
-                <dd className="m-0 py-3 border-b border-ivory/18 text-[15px] text-end font-medium tabular-nums break-words">
-                  {t(`leadTime.${state.method}`)}
-                </dd>
-              </div>
+              <SlipRow label={t("slipRows.seg")} value={t(`seg.${state.seg}`)} />
+              <SlipRow label={t("slipRows.method")} value={methodText} />
+              <SlipRow
+                label={t("slipRows.items")}
+                value={noneSelected ? "—" : itemsText}
+              />
+              <SlipRow label={t("slipRows.orders")} value={ordersFormatted} />
+              <SlipRow label={t("slipRows.ship")} value={t(`ship.${state.ship}`)} />
+              <SlipRow
+                label={t("slipRows.restock")}
+                value={t(`restock.${state.restock}`)}
+              />
+              <SlipRow
+                label={t("slipRows.lead")}
+                value={t(`leadTime.${state.method}`)}
+              />
             </dl>
 
             <p
@@ -522,7 +395,11 @@ export function QuoteCalculator({ locale }: { locale: Locale }) {
               placement="calc"
               eventName="generate_lead"
               pixelEvent="Lead"
-              extraTrackParams={{ segment: state.seg, items: pickedIds.length }}
+              extraTrackParams={{
+                method: "whatsapp",
+                segment: state.seg,
+                items: pickedIds.length,
+              }}
               message={waMessage}
               openInNewTab
               className="w-full inline-flex items-center justify-center gap-2.5 min-h-[56px] px-6 py-2 rounded-[4px] border-[1.5px] border-orange bg-orange text-white font-bold text-[19px] leading-[1.2] no-underline whitespace-normal text-center transition-colors hover:bg-orange-hover hover:border-orange-hover"

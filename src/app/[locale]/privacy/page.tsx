@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Navbar } from "@/components/shared/Navbar";
+import { titleCls } from "@/components/ui/typography";
 import { SITE_CONFIG } from "@/config/site";
 import { routing, type Locale } from "@/i18n/routing";
 
@@ -55,13 +56,7 @@ export default async function PrivacyPage({
       <Navbar locale={typedLocale} minimal />
       <main className="py-[clamp(80px,11vw,150px)]">
         <div className="wrap max-w-[820px]">
-          <h1
-            className={
-              rtl
-                ? "m-0 text-navy text-balance font-arabic font-semibold text-[clamp(28px,3.4vw,46px)] leading-[1.5]"
-                : "m-0 text-navy text-balance font-sans font-medium text-[clamp(30px,3.8vw,52px)] leading-[1.1] tracking-[-0.015em]"
-            }
-          >
+          <h1 className={titleCls(typedLocale)}>
             {t("heading")}
           </h1>
 

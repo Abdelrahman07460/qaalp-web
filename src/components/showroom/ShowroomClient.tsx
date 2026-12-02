@@ -456,12 +456,20 @@ export function ShowroomClient({ locale }: { locale: Locale }) {
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("load", onLoad);
 
+    // When arriving by client-side navigation (Home -> Showroom link) the window "load" event
+    // has already fired and will not fire again, so do the post-load measure once ourselves.
+    let loadRaf = 0;
+    if (document.readyState === "complete") {
+      loadRaf = requestAnimationFrame(onLoad);
+    }
+
     document.fonts?.ready?.then(() => {
       measure();
       onScroll();
     });
 
     return () => {
+      if (loadRaf) cancelAnimationFrame(loadRaf);
       if (raf) cancelAnimationFrame(raf);
       if (rsTimer) clearTimeout(rsTimer);
       window.removeEventListener("scroll", onScroll);
@@ -479,10 +487,12 @@ export function ShowroomClient({ locale }: { locale: Locale }) {
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (!listOpen) return;
-      const target = e.target as Node;
+      // composedPath() is captured when the click is dispatched. A row that React removes while
+      // handling the click (the remove button) would otherwise look like a click outside the drawer.
+      const path = e.composedPath();
       if (
-        !listPanelRef.current?.contains(target) &&
-        !listBtnRef.current?.contains(target)
+        !(listPanelRef.current && path.includes(listPanelRef.current)) &&
+        !(listBtnRef.current && path.includes(listBtnRef.current))
       ) {
         setListOpen(false);
       }
@@ -1180,9 +1190,12 @@ export function ShowroomClient({ locale }: { locale: Locale }) {
                       closeList(true);
                     } else {
                       requestAnimationFrame(() => {
-                        listUlRef.current
-                          ?.querySelector<HTMLButtonElement>(".rm")
-                          ?.focus();
+                        const buttons =
+                          listUlRef.current?.querySelectorAll<HTMLButtonElement>(
+                            ".rm",
+                          );
+                        if (!buttons || !buttons.length) return;
+                        buttons[Math.min(idx, buttons.length - 1)].focus();
                       });
                     }
                   }}

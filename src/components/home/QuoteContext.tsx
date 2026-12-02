@@ -10,6 +10,11 @@ import {
   type ShipDestination,
 } from "@/config/site";
 import { track } from "@/lib/analytics";
+import {
+  ORDERS_DEFAULT,
+  ordersToPos,
+  posToOrders,
+} from "@/lib/quote";
 
 export type PickPreset = BrandingMethod | "pizza";
 
@@ -21,6 +26,8 @@ interface QuoteState {
     custom: Extract<FinishOption, "print" | "foil" | "deboss">;
   };
   orders: number;
+  /** Raw slider position, kept so the thumb moves smoothly (orders are rounded to steps). */
+  ordersPos: number;
   ship: ShipDestination;
   restock: RestockSchedule;
   items: {
@@ -43,7 +50,7 @@ interface QuoteContextValue {
   setMethod: (method: BrandingMethod) => void;
   setFinish: (val: FinishOption) => void;
   toggleItem: (id: string, checked: boolean) => void;
-  setOrders: (orders: number) => void;
+  setOrdersPos: (pos: number) => void;
   setShip: (ship: ShipDestination) => void;
   setRestock: (restock: RestockSchedule) => void;
   pickPreset: (preset: PickPreset) => void;
@@ -56,7 +63,8 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     seg: "fashion",
     method: "print",
     finish: { print: "c1", custom: "print" },
-    orders: 300,
+    orders: ORDERS_DEFAULT,
+    ordersPos: ordersToPos(ORDERS_DEFAULT),
     ship: "cairo",
     restock: "4w",
     items: buildInitialItems(),
@@ -102,8 +110,8 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const setOrders = useCallback((orders: number) => {
-    setState((prev) => ({ ...prev, orders }));
+  const setOrdersPos = useCallback((pos: number) => {
+    setState((prev) => ({ ...prev, ordersPos: pos, orders: posToOrders(pos) }));
   }, []);
 
   const setShip = useCallback((ship: ShipDestination) => {
@@ -153,7 +161,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
         setMethod,
         setFinish,
         toggleItem,
-        setOrders,
+        setOrdersPos,
         setShip,
         setRestock,
         pickPreset,

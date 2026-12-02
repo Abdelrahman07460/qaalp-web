@@ -25,7 +25,7 @@ export function WhatsAppLink({
   extraTrackParams,
   id,
   className,
-  openInNewTab = false,
+  openInNewTab = true,
   children,
 }: WhatsAppLinkProps) {
   const [href, setHref] = useState(`https://wa.me/${SITE_CONFIG.whatsapp}`);
