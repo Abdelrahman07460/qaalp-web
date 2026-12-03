@@ -37,7 +37,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  trailingSlash: true,
   compress: true,
   // The original site used trailing slashes (/ar/, /showroom/). Canonicals, hreflang, JSON-LD and the
   // sitemap all use those URLs, so serve them as-is instead of 308-redirecting to slash-less paths.
