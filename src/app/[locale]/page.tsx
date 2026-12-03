@@ -99,8 +99,7 @@ export default async function HomePage({
         alternateName: "قالب",
         url: `${SITE_CONFIG.baseUrl}/`,
         logo: `${SITE_CONFIG.baseUrl}/assets/img/qaalp-mark.svg`,
-        description:
-          "Bags, boxes, food packs, pizza and burger boxes with your logo, for fashion labels and delivery kitchens in Egypt. See your box in the chat before you order.",
+        description: tMeta("home.description"),
         telephone: SITE_CONFIG.telephone,
         contactPoint: {
           "@type": "ContactPoint",

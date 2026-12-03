@@ -6,30 +6,12 @@ import { WhatsAppIcon } from "@/components/shared/Icons";
 import { WhatsAppLink } from "@/components/shared/WhatsAppLink";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-
-function labelCls(locale: Locale, light = false) {
-  const color = light ? "text-ivory/74" : "text-navy/74";
-  return locale === "ar"
-    ? `block m-0 mb-[14px] font-arabic font-semibold text-[14px] leading-[1.5] ${color}`
-    : `block m-0 mb-[14px] font-sans font-normal text-[12.5px] leading-[1.3] tracking-[0.1em] uppercase ${color}`;
-}
-
-function h2Cls(locale: Locale, light = false) {
-  const color = light ? "text-ivory" : "text-navy";
-  return locale === "ar"
-    ? `m-0 text-balance font-arabic font-semibold text-[clamp(28px,3.4vw,46px)] leading-[1.5] ${color}`
-    : `m-0 text-balance font-sans font-medium text-[clamp(30px,3.8vw,52px)] leading-[1.1] tracking-[-0.015em] ${color}`;
-}
-
-function h3Cls(locale: Locale, light = false) {
-  const color = light ? "text-ivory" : "text-navy";
-  return locale === "ar"
-    ? `m-0 text-balance font-arabic font-semibold text-[20px] leading-[1.6] ${color}`
-    : `m-0 text-balance font-sans font-medium text-[21px] leading-[1.3] tracking-[-0.005em] ${color}`;
-}
-
-const linkCls =
-  "group inline-flex items-center gap-2 font-medium underline decoration-navy/26 underline-offset-[5px] decoration-[1.5px] hover:decoration-orange";
+import {
+  eyebrowCls,
+  h2Cls,
+  h3Cls,
+  linkCls,
+} from "@/components/ui/typography";
 
 export async function HeroAndSpecs({ locale }: { locale: Locale }) {
   preload("/assets/video/qaalp-film-fold-first.jpg", {
@@ -165,7 +147,7 @@ export async function PlainAndDuo({ locale }: { locale: Locale }) {
           />
         </figure>
         <div className="self-center px-[var(--gut)] py-[clamp(48px,7vw,112px)] max-[900px]:pt-10 max-[900px]:pb-16 max-w-[680px] max-[900px]:max-w-none rv">
-          <p className={labelCls(locale)}>{t("plain.label")}</p>
+          <p className={eyebrowCls(locale)}>{t("plain.label")}</p>
           <h2 className={h2Cls(locale)}>{t("plain.heading")}</h2>
           <p className="mt-[22px] text-[clamp(17px,1.35vw,19.5px)] leading-[1.6] rtl:leading-[1.85] text-navy/74 max-w-[56ch]">
             {t("plain.lead")}
@@ -228,7 +210,7 @@ export async function HowItWorks({ locale }: { locale: Locale }) {
     <section className="py-[clamp(80px,11vw,150px)]" id="how">
       <div className="wrap">
         <div className="max-w-[760px] mb-[clamp(36px,5vw,64px)] rv">
-          <p className={labelCls(locale)}>{t("label")}</p>
+          <p className={eyebrowCls(locale)}>{t("label")}</p>
           <h2 className={h2Cls(locale)}>{t("heading")}</h2>
         </div>
 
@@ -275,7 +257,7 @@ export async function ShowroomTeaser({ locale }: { locale: Locale }) {
         <span className="relative block py-[clamp(26px,3.6vw,48px)] bg-navy">
           <span className="w-full px-[var(--gut)] flex items-end justify-between gap-6 flex-wrap">
             <span className="block">
-              <span className={labelCls(locale, true)}>{t("label")}</span>
+              <span className={eyebrowCls(locale, true)}>{t("label")}</span>
               <span className={`block ${h2Cls(locale, true)}`}>
                 {t("heading")}
               </span>
@@ -306,7 +288,7 @@ export async function BrandingWays({ locale }: { locale: Locale }) {
     <section className="py-[clamp(80px,11vw,150px)]" id="ways">
       <div className="wrap">
         <div className="max-w-[760px] mb-[clamp(36px,5vw,64px)] rv">
-          <p className={labelCls(locale)}>{t("label")}</p>
+          <p className={eyebrowCls(locale)}>{t("label")}</p>
           <h2 className={h2Cls(locale)}>{t("heading")}</h2>
           <p className="mt-4 text-[clamp(17px,1.35vw,19.5px)] leading-[1.6] rtl:leading-[1.85] text-navy/74 max-w-[56ch]">
             {t("lead")}
@@ -428,7 +410,7 @@ export async function ProofAndNest({ locale }: { locale: Locale }) {
           />
         </figure>
         <div className="self-center px-[var(--gut)] py-[clamp(48px,7vw,112px)] max-[900px]:pt-10 max-[900px]:pb-16 max-w-[680px] max-[900px]:max-w-none rv">
-          <p className={labelCls(locale)}>{t("proof.label")}</p>
+          <p className={eyebrowCls(locale)}>{t("proof.label")}</p>
           <h2 className={h2Cls(locale)}>{t("proof.heading")}</h2>
           <div className="grid grid-cols-2 max-[760px]:grid-cols-1 gap-x-8 gap-y-7 mt-9">
             {(["0", "1", "2", "3"] as const).map((idx) => (
@@ -465,7 +447,7 @@ export async function ProofAndNest({ locale }: { locale: Locale }) {
         <div className="qaalp-hero-wash absolute inset-0 flex items-center pb-0 pointer-events-none max-[900px]:relative max-[900px]:inset-auto max-[900px]:block max-[900px]:pt-[26px] max-[900px]:pb-10">
           <div className="w-full px-[var(--gut)]">
             <div className="max-w-[min(560px,40vw)] max-[900px]:max-w-none pointer-events-auto">
-              <p className={labelCls(locale)}>{t("nest.label")}</p>
+              <p className={eyebrowCls(locale)}>{t("nest.label")}</p>
               <h2 className={`${h2Cls(locale)} mb-[14px]`}>
                 {t("nest.heading")}
               </h2>
@@ -502,7 +484,7 @@ export async function PizzaBurgerSplit({ locale }: { locale: Locale }) {
         />
       </figure>
       <div className="self-center px-[var(--gut)] py-[clamp(48px,7vw,112px)] max-[900px]:pt-10 max-[900px]:pb-16 max-w-[680px] max-[900px]:max-w-none rv">
-        <p className={labelCls(locale)}>{t("label")}</p>
+        <p className={eyebrowCls(locale)}>{t("label")}</p>
         <h2 className={h2Cls(locale)}>{t("heading")}</h2>
         <p className="mt-4 text-[clamp(17px,1.35vw,19.5px)] leading-[1.6] rtl:leading-[1.85] text-navy/74 max-w-[56ch]">
           {t("lead")}
@@ -553,7 +535,7 @@ export async function FaqAndTalk({ locale }: { locale: Locale }) {
       <section className="py-[clamp(80px,11vw,150px)] has-cut" id="faq">
         <div className="wrap">
           <div className="max-w-[760px] mb-[clamp(36px,5vw,64px)] rv">
-            <p className={labelCls(locale)}>{t("faq.label")}</p>
+            <p className={eyebrowCls(locale)}>{t("faq.label")}</p>
             <h2 className={h2Cls(locale)}>{t("faq.heading")}</h2>
           </div>
 
@@ -589,7 +571,7 @@ export async function FaqAndTalk({ locale }: { locale: Locale }) {
       >
         <div className="wrap relative z-[1]">
           <div className="max-w-[720px]">
-            <p className={labelCls(locale, true)}>{t("talk.label")}</p>
+            <p className={eyebrowCls(locale, true)}>{t("talk.label")}</p>
             <h2 className={h2Cls(locale, true)}>{t("talk.heading")}</h2>
             <p className="mt-4 mb-7 text-ivory/86 max-w-[52ch]">
               {t("talk.body")}

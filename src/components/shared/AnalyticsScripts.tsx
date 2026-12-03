@@ -1,15 +1,19 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { SITE_CONFIG } from "@/config/site";
 import { usePathname } from "@/i18n/navigation";
 import { beacon } from "@/lib/analytics";
 
 export function AnalyticsScripts() {
   const pathname = usePathname();
+  const lastPath = useRef<string | null>(null);
 
+  // One "view" per page shown, like one per page load on the original static site
   useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
     beacon("view");
   }, [pathname]);
 

@@ -47,7 +47,7 @@ export function beacon(eventName: string, params: TrackParams = {}): void {
 
     if (navigator.sendBeacon) {
       navigator.sendBeacon(
-        "/api/e",
+        "/api/e/",
         new Blob([body.toString()], {
           type: "application/x-www-form-urlencoded",
         }),
