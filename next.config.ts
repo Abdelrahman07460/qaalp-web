@@ -18,6 +18,7 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  trailingSlash: true,
   compress: true,
   async redirects() {
     return [
